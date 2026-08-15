@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Power of Time | GrowLab</title>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#303636;
+    --forest:#495A58;
+    --terracotta:#D4967D;
+    --cream:#E5E3DC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Archivo',sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 60px;}
+  .eyebrow{
+    font-family:'Climate Crisis',sans-serif;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--forest);
+    font-size:14px;
+    margin-bottom:8px;
+  }
+  h1{
+    font-family:'Climate Crisis',sans-serif;
+    font-size:clamp(28px,6vw,42px);
+    margin:0 0 8px;
+    line-height:1.1;
+  }
+  .intro{color:var(--forest);margin:0 0 32px;font-size:15px;max-width:56ch;}
+  form{margin:0;}
+  .section{
+    background:var(--white);
+    border-radius:18px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(48,54,54,0.06);
+  }
+  .section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;}
+  .badge{
+    flex:0 0 auto;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--terracotta);
+    color:var(--white);
+    font-family:'Climate Crisis',sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+  }
+  .section-title{font-family:'Climate Crisis',sans-serif;font-size:19px;margin:2px 0 4px;}
+  .section-note{font-size:13.5px;color:var(--forest);margin:0;}
+  label{display:block;font-size:13px;font-weight:600;color:var(--forest);margin:14px 0 6px;}
+  .row{display:flex;gap:12px;}
+  .row > div{flex:1;min-width:0;}
+  input[type=text],input[type=number],textarea{
+    width:100%;
+    border:2px solid var(--cream);
+    border-radius:12px;
+    padding:11px 14px;
+    font-family:'Archivo',sans-serif;
+    font-size:15px;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  input[type=text]:focus,input[type=number]:focus,textarea:focus{outline:none;border-color:var(--terracotta);background:var(--white);}
+  .suffix-field{position:relative;}
+  .suffix-field input{padding-right:34px;}
+  .suffix-field span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--forest);font-size:14px;pointer-events:none;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .chip{
+    border:2px solid var(--forest);
+    background:transparent;
+    color:var(--forest);
+    border-radius:999px;
+    padding:10px 18px;
+    font-family:'Archivo',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    min-height:44px;
+  }
+  .chip.selected{background:var(--terracotta);border-color:var(--terracotta);color:var(--white);}
+  .assumption-box{
+    background:var(--cream);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-top:16px;
+    font-size:13.5px;
+    color:var(--forest);
+  }
+  .formula-toggle{
+    background:transparent;
+    border:2px solid var(--forest);
+    color:var(--forest);
+    font-family:'Archivo',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    border-radius:999px;
+    padding:10px 18px;
+    cursor:pointer;
+    margin-top:14px;
+    min-height:40px;
+  }
+  .formula-panel{
+    margin-top:14px;
+    background:var(--cream);
+    border-radius:12px;
+    padding:16px;
+    font-size:13px;
+    color:var(--ink);
+  }
+  .formula-panel.hidden{display:none;}
+  .formula-panel p{margin:0 0 10px;}
+  .formula-panel p:last-child{margin-bottom:0;}
+  .formula-panel code{
+    display:block;
+    background:var(--white);
+    border:1px solid rgba(48,54,54,0.1);
+    border-radius:8px;
+    padding:10px 12px;
+    font-family:'SFMono-Regular',Consolas,monospace;
+    font-size:12.5px;
+    margin:6px 0 10px;
+    overflow-x:auto;
+    color:var(--ink);
+  }
+  .calculate-btn{
+    display:block;
+    width:100%;
+    background:var(--terracotta);
+    color:var(--white);
+    font-family:'Climate Crisis',sans-serif;
+    font-size:19px;
+    letter-spacing:0.02em;
+    border:none;
+    border-radius:14px;
+    padding:18px;
+    cursor:pointer;
+    margin:4px 0 28px;
+    box-shadow:0 4px 14px rgba(212,150,125,0.4);
+  }
+  .calculate-btn:active{transform:translateY(1px);}
+  .summary{
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:18px;
+    padding:24px;
+    margin-top:0;
+  }
+  .summary h2{font-family:'Climate Crisis',sans-serif;font-size:20px;margin:0 0 4px;color:var(--white);}
+  .summary .subhead{font-size:13px;color:var(--terracotta);margin:0 0 18px;font-weight:600;}
+  .summary .empty{color:var(--terracotta);font-style:italic;font-size:14.5px;}
+  .headline{margin:0 0 4px;}
+  .headline .figure{
+    font-family:'Climate Crisis',sans-serif;
+    font-size:clamp(32px,8vw,48px);
+    color:var(--white);
+    display:block;
+    line-height:1.05;
+  }
+  .headline .caption{font-size:13.5px;color:var(--cream);opacity:0.85;}
+  .breakdown{display:flex;gap:16px;margin:20px 0;flex-wrap:wrap;}
+  .breakdown .stat{flex:1;min-width:130px;}
+  .breakdown .stat .label{font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--terracotta);font-weight:700;margin-bottom:4px;}
+  .breakdown .stat .value{font-family:'Climate Crisis',sans-serif;font-size:22px;color:var(--white);}
+  .breakdown .stat.contrib .value{color:var(--cream);}
+  .chart-wrap{margin:20px 0 8px;background:rgba(255,255,255,0.04);border-radius:14px;padding:12px 8px 4px;}
+  .chart-wrap svg{width:100%;height:auto;display:block;}
+  .chart-legend{display:flex;gap:18px;font-size:12px;color:var(--cream);margin:6px 4px 0;flex-wrap:wrap;}
+  .chart-legend span{display:flex;align-items:center;gap:6px;}
+  .chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+  .toggle-btn{
+    background:transparent;
+    border:2px solid var(--terracotta);
+    color:var(--terracotta);
+    font-family:'Archivo',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    border-radius:999px;
+    padding:10px 18px;
+    cursor:pointer;
+    margin-top:18px;
+    min-height:40px;
+  }
+  .table-wrap{
+    margin-top:14px;
+    max-height:320px;
+    overflow-y:auto;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.14);
+  }
+  .table-wrap.hidden{display:none;}
+  table.breakdown-table{width:100%;border-collapse:collapse;font-size:13px;}
+  table.breakdown-table th{
+    position:sticky;top:0;
+    background:var(--ink);
+    text-align:left;
+    color:var(--terracotta);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:9px 10px;
+    border-bottom:1px solid rgba(255,255,255,0.18);
+  }
+  table.breakdown-table td{
+    padding:7px 10px;
+    color:var(--cream);
+    border-bottom:1px solid rgba(255,255,255,0.07);
+    white-space:nowrap;
+  }
+  table.breakdown-table tr:nth-child(even) td{background:rgba(255,255,255,0.035);}
+  .disclaimer{
+    background:transparent;
+    border:2px solid var(--forest);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-top:20px;
+    font-size:12.5px;
+    color:var(--forest);
+  }
+  .disclaimer strong{color:var(--ink);}
+  .actions{
+    display:flex;gap:10px;
+    padding:20px 0 0;
+  }
+  button.action{
+    font-family:'Climate Crisis',sans-serif;
+    font-size:15px;
+    border:none;
+    border-radius:12px;
+    padding:14px 20px;
+    cursor:pointer;
+    flex:1;
+  }
+  .secondary{background:var(--white);color:var(--ink);border:2px solid var(--forest);}
+  footer{text-align:center;color:var(--forest);font-size:12px;margin-top:28px;}
+
+  @media print{
+    .section,.actions,.calculate-btn,.toggle-btn,.formula-toggle,.formula-panel{display:none;}
+    body{background:var(--white);}
+    .summary{background:var(--white);color:var(--ink);box-shadow:none;border:2px solid var(--ink);}
+    .summary h2{color:var(--ink);}
+    .summary .subhead{color:var(--terracotta);}
+    .headline .figure{color:var(--ink);}
+    .headline .caption{color:var(--forest);opacity:1;}
+    .breakdown .stat .value{color:var(--ink);}
+    .breakdown .stat.contrib .value{color:var(--forest);}
+    .chart-wrap{background:var(--cream);}
+    .chart-legend{color:var(--forest);}
+    .table-wrap{display:block !important;max-height:none;overflow:visible;border-color:var(--forest);}
+    table.breakdown-table th{background:var(--white);color:var(--forest);border-color:var(--forest);}
+    table.breakdown-table td{color:var(--ink);border-color:#ddd;}
+    .disclaimer{border-color:var(--forest);color:var(--forest);}
+  }
+  @media (max-width:420px){
+    .row{flex-direction:column;gap:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">GrowLab</div>
+  <h1>The power of time</h1>
+  <p class="intro">See what happens when you start investing early and just... leave it. Fill in the numbers below, hit Calculate, and meet your future self. Takes two minutes, no login, nothing saved anywhere.</p>
+
+  <form id="calcForm">
+    <div class="section">
+      <div class="section-head">
+        <div class="badge">1</div>
+        <div>
+          <div class="section-title">When does the investing happen?</div>
+          <p class="section-note">The age you start putting money in, and the age you stop. Doesn't have to be exact — a rough guess works fine.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="ageStart">Age you start</label>
+          <input type="number" inputmode="numeric" id="ageStart" data-key="ageStart" min="0" max="99" placeholder="e.g. 16">
+        </div>
+        <div>
+          <label for="ageStop">Age you stop contributing</label>
+          <input type="number" inputmode="numeric" id="ageStop" data-key="ageStop" min="0" max="99" placeholder="e.g. 25">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="badge">2</div>
+        <div>
+          <div class="section-title">How much are you setting aside?</div>
+          <p class="section-note">This is the bit you actually control. Pick how often, then how much each time.</p>
+        </div>
+      </div>
+      <label>How often</label>
+      <div class="chips" data-key="frequency" role="group">
+        <button type="button" class="chip">Weekly</button>
+        <button type="button" class="chip selected">Monthly</button>
+        <button type="button" class="chip">Yearly</button>
+      </div>
+      <label for="contribAmount">Amount each time</label>
+      <div class="suffix-field">
+        <span>$</span>
+        <input type="number" inputmode="decimal" id="contribAmount" data-key="contribAmount" min="0" placeholder="e.g. 50" style="padding-left:26px;">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="badge">3</div>
+        <div>
+          <div class="section-title">The assumption we're using</div>
+          <p class="section-note">This tool assumes the money sits in a diversified ETF (think: a big basket of shares, not one company) with dividends reinvested automatically, and left alone — no buying, no selling, no panic-checking the balance every week.</p>
+        </div>
+      </div>
+      <label for="growthRate">Average annual return</label>
+      <div class="suffix-field">
+        <span>%</span>
+        <input type="number" inputmode="decimal" id="growthRate" data-key="growthRate" min="0" max="30" step="0.1" value="8" style="padding-right:30px;">
+      </div>
+      <div class="assumption-box">8% a year is a common long-run average used for a diversified share ETF — some years it'll be well above that, some years well below or negative. Change it if you want to test a different assumption.</div>
+
+      <button type="button" class="formula-toggle" id="formulaToggle" data-open="false">How we calculate this ▾</button>
+      <div class="formula-panel hidden" id="formulaPanel">
+        <p><strong>Monthly rate.</strong> We turn your annual return into a monthly one with <code>i = (1 + r)^(1/12) − 1</code> — the rate that, compounded 12 times, lands back on exactly the annual return you typed in.</p>
+        <p><strong>While you're contributing.</strong> Each month: <code>balance = (balance + contribution) × (1 + i)</code></p>
+        <p><strong>After you stop.</strong> Each month, all the way to age 65: <code>balance = balance × (1 + i)</code> — no more deposits, just growth on growth.</p>
+        <p>Some other calculators divide the annual rate straight by 12 instead — a valid approach too, and the way banks usually quote a "nominal" rate on savings products. The catch is that it makes a stated "8% p.a." actually compound to more like 8.3% a year. We've gone the other way, so the return you type in is the return your money grows by, on average, each year — which means other calculators won't always land on exactly the same number for identical inputs. That's a difference in convention, not a mistake in either one.</p>
+      </div>
+    </div>
+
+    <button type="submit" class="calculate-btn" id="calcBtn">Calculate my future →</button>
+  </form>
+
+  <div class="summary">
+    <h2>At 65, set-and-forget gets you...</h2>
+    <div class="subhead" id="summarySubhead">Fill in the numbers above and tap Calculate</div>
+    <div id="summaryBody">
+      <p class="empty">Nothing calculated yet — fill in the sections above and hit the Calculate button.</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Worth knowing:</strong> this is a simplified education tool, not financial advice. It doesn't account for tax, inflation, fees, or the fact that real returns bounce around year to year rather than sitting neatly at one average. It's here to show how time and compounding work together — not to predict what your investments will actually do. Talk to a licensed financial adviser before making real decisions.
+  </div>
+
+  <div class="actions">
+    <button type="button" class="action secondary" id="copyBtn">Copy result</button>
+    <button type="button" class="action secondary" id="printBtn">Print / Save PDF</button>
+  </div>
+
+  <footer>Built for GrowLab</footer>
+</div>
+
+<script>
+  const state = { frequency: 'Monthly' };
+  const TARGET_AGE = 65;
+  let hasCalculated = false;
+
+  function fmtCurrency(n){
+    return new Intl.NumberFormat('en-AU', {style:'currency', currency:'AUD', maximumFractionDigits:0}).format(n);
+  }
+
+  function monthlyRate(annualPct){
+    return Math.pow(1 + annualPct/100, 1/12) - 1;
+  }
+
+  function computeSeries(ageStartRaw, ageStopRaw, contribAmount, freq, annualRate){
+    const ageStart = Math.round(ageStartRaw);
+    const ageStop = Math.round(ageStopRaw);
+    const stopEffective = Math.min(ageStop, TARGET_AGE);
+    const totalMonthsToStop = (stopEffective - ageStart) * 12;
+    const totalMonthsToTarget = (TARGET_AGE - ageStart) * 12;
+    const mRate = monthlyRate(annualRate);
+
+    let monthlyContribution;
+    if(freq === 'Weekly') monthlyContribution = contribAmount * 52 / 12;
+    else if(freq === 'Yearly') monthlyContribution = contribAmount / 12;
+    else monthlyContribution = contribAmount;
+
+    let balance = 0;
+    let totalContributed = 0;
+    let contributedThisYear = 0;
+    const rows = [{ age: ageStart, contributedThisYear: 0, totalContributed: 0, balance: 0 }];
+
+    for(let m = 1; m <= totalMonthsToTarget; m++){
+      if(m <= totalMonthsToStop){
+        balance += monthlyContribution;
+        totalContributed += monthlyContribution;
+        contributedThisYear += monthlyContribution;
+      }
+      balance *= (1 + mRate);
+
+      if(m % 12 === 0){
+        rows.push({ age: ageStart + m/12, contributedThisYear, totalContributed, balance });
+        contributedThisYear = 0;
+      }
+    }
+
+    return {
+      balance,
+      totalContributed,
+      rows,
+      yearsContributing: stopEffective - ageStart,
+      yearsGrowing: TARGET_AGE - stopEffective
+    };
+  }
+
+  function buildChartSVG(rows, ageStop){
+    const w = 600, h = 220, padL = 52, padR = 14, padT = 14, padB = 30;
+    const maxBalance = Math.max(...rows.map(p => p.balance), 1);
+    const minAge = rows[0].age, maxAge = rows[rows.length-1].age;
+    const span = (maxAge - minAge) || 1;
+    const x = age => padL + (age - minAge)/span * (w - padL - padR);
+    const y = bal => padT + (1 - bal/maxBalance) * (h - padT - padB);
+
+    const linePath = rows.map((p,i) => (i===0?'M':'L') + x(p.age).toFixed(1) + ',' + y(p.balance).toFixed(1)).join(' ');
+    const areaPath = linePath + ` L${x(maxAge).toFixed(1)},${(h-padB).toFixed(1)} L${x(minAge).toFixed(1)},${(h-padB).toFixed(1)} Z`;
+
+    const stopClamped = Math.min(Math.max(ageStop, minAge), maxAge);
+    const stopX = x(stopClamped).toFixed(1);
+
+    const gridY = [0,0.25,0.5,0.75,1].map(f => {
+      const val = maxBalance * f;
+      const yy = y(val).toFixed(1);
+      return `<line x1="${padL}" y1="${yy}" x2="${w-padR}" y2="${yy}" stroke="#495A58" stroke-opacity="0.15" stroke-width="1"/>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+      ${gridY}
+      <path d="${areaPath}" fill="#D4967D" fill-opacity="0.22" stroke="none"/>
+      <path d="${linePath}" fill="none" stroke="#D4967D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="${stopX}" y1="${padT}" x2="${stopX}" y2="${h-padB}" stroke="#E5E3DC" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="${padL}" y="${h-8}" fill="#E5E3DC" font-family="Archivo, sans-serif" font-size="11">Age ${Math.round(minAge)}</text>
+      <text x="${stopX}" y="${h-8}" fill="#E5E3DC" font-family="Archivo, sans-serif" font-size="11" text-anchor="middle">Age ${Math.round(stopClamped)}: stop contributing</text>
+      <text x="${w-padR}" y="${h-8}" fill="#E5E3DC" font-family="Archivo, sans-serif" font-size="11" text-anchor="end">Age ${Math.round(maxAge)}</text>
+    </svg>`;
+  }
+
+  function buildTableHTML(rows){
+    const body = rows
+      .filter(r => r.age > rows[0].age)
+      .map(r => `<tr>
+        <td>${r.age}</td>
+        <td>${fmtCurrency(r.contributedThisYear)}</td>
+        <td>${fmtCurrency(r.totalContributed)}</td>
+        <td>${fmtCurrency(r.balance)}</td>
+      </tr>`).join('');
+    return `<button type="button" class="toggle-btn" id="tableToggle" data-open="false">Show year-by-year breakdown ▾</button>
+      <div class="table-wrap hidden" id="tableWrap">
+        <table class="breakdown-table">
+          <thead><tr><th>Age</th><th>Added this year</th><th>Total in</th><th>Balance</th></tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function render(){
+    try {
+      renderInner();
+    } catch(err) {
+      const body = document.getElementById('summaryBody');
+      if(body){
+        body.innerHTML = '<p class="empty">Something went wrong calculating (' + (err && err.message ? err.message : 'unknown error') + '). Try reloading the page — if it keeps happening, make sure the file is open directly in Chrome or Safari rather than an in-app preview.</p>';
+      }
+    }
+  }
+
+  function renderInner(){
+    document.querySelectorAll('input[data-key]').forEach(el => {
+      state[el.dataset.key] = el.value;
+    });
+
+    const ageStart = parseFloat(state.ageStart);
+    const ageStop = parseFloat(state.ageStop);
+    const contribAmount = parseFloat(state.contribAmount);
+    const growthRate = parseFloat(state.growthRate);
+    const freq = state.frequency || 'Monthly';
+
+    const body = document.getElementById('summaryBody');
+    const subhead = document.getElementById('summarySubhead');
+
+    const valid = Number.isFinite(ageStart) && Number.isFinite(ageStop) && Number.isFinite(contribAmount)
+      && Number.isFinite(growthRate) && ageStart >= 0 && ageStop > ageStart && contribAmount > 0
+      && growthRate >= 0 && ageStart < TARGET_AGE;
+
+    if(!valid){
+      let msg;
+      const missing = [];
+      if(!Number.isFinite(ageStart)) missing.push('the age you start');
+      if(!Number.isFinite(ageStop)) missing.push('the age you stop contributing');
+      if(!Number.isFinite(contribAmount) || contribAmount <= 0) missing.push('the amount each time');
+      if(!Number.isFinite(growthRate)) missing.push('the average annual return');
+
+      if(missing.length){
+        msg = 'Still need: ' + missing.join(', ') + '.';
+      } else if(ageStart >= TARGET_AGE){
+        msg = `Start age needs to be under ${TARGET_AGE} — that's the finish line for this tool.`;
+      } else if(ageStop <= ageStart){
+        msg = 'The stop age needs to be after the start age.';
+      } else {
+        msg = 'Fill in the sections above and hit Calculate.';
+      }
+      subhead.textContent = 'Fill in the numbers above and tap Calculate';
+      body.innerHTML = `<p class="empty">${msg}</p>`;
+      hasCalculated = false;
+      return;
+    }
+
+    const result = computeSeries(ageStart, ageStop, contribAmount, freq, growthRate);
+    const growth = result.balance - result.totalContributed;
+    const chartSvg = buildChartSVG(result.rows, Math.min(Math.round(ageStop), TARGET_AGE));
+    const tableHtml = buildTableHTML(result.rows);
+
+    subhead.textContent = 'Here\'s what set-and-forget gets you';
+    body.innerHTML = `
+      <div class="headline">
+        <span class="figure">${fmtCurrency(result.balance)}</span>
+        <span class="caption">projected balance at age ${TARGET_AGE}, if the average return holds</span>
+      </div>
+      <div class="breakdown">
+        <div class="stat contrib">
+          <div class="label">You put in</div>
+          <div class="value">${fmtCurrency(result.totalContributed)}</div>
+        </div>
+        <div class="stat">
+          <div class="label">Compounding added</div>
+          <div class="value">${fmtCurrency(growth)}</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--cream);opacity:0.85;margin:0 0 4px;">
+        ${result.yearsContributing.toFixed(0)} year${result.yearsContributing===1?'':'s'} of contributing, then ${result.yearsGrowing.toFixed(0)} year${result.yearsGrowing===1?'':'s'} of just letting it sit.
+      </p>
+      <div class="chart-wrap">${chartSvg}</div>
+      <div class="chart-legend">
+        <span><i style="background:#D4967D;"></i> Balance over time</span>
+        <span><i style="background:#E5E3DC;"></i> Contributions stop</span>
+      </div>
+      ${tableHtml}
+    `;
+    hasCalculated = true;
+
+    // scroll the result into view so it's obvious something happened
+    document.querySelector('.summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyPlan(){
+    const btn = document.getElementById('copyBtn');
+    const original = btn.textContent;
+    if(!hasCalculated){
+      btn.textContent = 'Hit Calculate first';
+      setTimeout(() => btn.textContent = original, 1500);
+      return;
+    }
+    const text = document.getElementById('summaryBody').innerText;
+    const done = () => { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = original, 1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        btn.textContent = "Couldn't copy — select manually";
+        setTimeout(() => btn.textContent = original, 2000);
+      });
+    } else {
+      btn.textContent = "Copying isn't supported here";
+      setTimeout(() => btn.textContent = original, 2000);
+    }
+  }
+
+  function init(){
+    const form = document.getElementById('calcForm');
+    if(form){
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        render();
+      });
+    }
+
+    // frequency chips — delegated listener so a tap anywhere on a chip works
+    const chipGroup = document.querySelector('.chips[data-key="frequency"]');
+    if(chipGroup){
+      chipGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if(!btn || !chipGroup.contains(btn)) return;
+        [...chipGroup.children].forEach(c => c.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.frequency = btn.textContent.trim();
+      });
+    }
+
+    // year-by-year table toggle — delegated since it's inside injected HTML
+    document.getElementById('summaryBody').addEventListener('click', (e) => {
+      const toggle = e.target.closest('#tableToggle');
+      if(!toggle) return;
+      const wrap = document.getElementById('tableWrap');
+      const isOpen = toggle.dataset.open === 'true';
+      wrap.classList.toggle('hidden', isOpen);
+      toggle.dataset.open = (!isOpen).toString();
+      toggle.textContent = isOpen ? 'Show year-by-year breakdown ▾' : 'Hide year-by-year breakdown ▴';
+    });
+
+    // "how we calculate this" formula disclosure
+    const formulaToggle = document.getElementById('formulaToggle');
+    if(formulaToggle){
+      formulaToggle.addEventListener('click', () => {
+        const panel = document.getElementById('formulaPanel');
+        const isOpen = formulaToggle.dataset.open === 'true';
+        panel.classList.toggle('hidden', isOpen);
+        formulaToggle.dataset.open = (!isOpen).toString();
+        formulaToggle.textContent = isOpen ? 'How we calculate this ▾' : 'Hide the formula ▴';
+      });
+    }
+
+    const copyBtn = document.getElementById('copyBtn');
+    if(copyBtn) copyBtn.addEventListener('click', copyPlan);
+
+    const printBtn = document.getElementById('printBtn');
+    if(printBtn) printBtn.addEventListener('click', () => window.print());
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>
+</body>
+</html>
